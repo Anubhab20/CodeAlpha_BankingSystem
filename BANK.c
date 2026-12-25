@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#define FILE_NAME "account.txt"
+
 struct b_acc 
 {
     int accNo;
@@ -10,8 +12,36 @@ struct b_acc
     float rem_amt;
 };
 
+void saveToFile(struct b_acc s) 
+{
+    FILE *fp = fopen(FILE_NAME, "w");
+    if (fp == NULL) 
+    {
+        printf("Error saving data to file!\n");
+        return;
+    }
+    fprintf(fp, "%d\n%s\n%.2f\n%.2f\n%.2f\n", 
+            s.accNo, s.name, s.deposited_amt, s.with_amt, s.rem_amt);
+    fclose(fp);
+}
+
+int loadFromFile(struct b_acc *s) 
+{
+    FILE *fp = fopen(FILE_NAME, "r");
+    if (fp == NULL)
+    {
+        return 0; 
+    }
+    int ok = (fscanf(fp, "%d\n%49s\n%f\n%f\n%f", 
+                     &s->accNo, s->name, &s->deposited_amt, 
+                     &s->with_amt, &s->rem_amt) == 5);
+    fclose(fp);
+    return ok;
+}
+
 struct b_acc createAccount() 
 {
+    
     struct b_acc s;
     
     printf("\n--- Create Bank Account ---\n");
@@ -21,9 +51,11 @@ struct b_acc createAccount()
     printf("Enter account holder name: ");
     scanf("%s", s.name);
     
-    printf("Enter amount to be deposited (Rs): ");
+    printf("Enter initial deposit amount (Rs): ");
     scanf("%f", &s.deposited_amt);
+    
     s.rem_amt = s.deposited_amt;
+    s.with_amt= 0.0f;
     
     printf("Account successfully created!\n");
     return s;
