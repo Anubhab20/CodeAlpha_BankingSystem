@@ -58,7 +58,7 @@ struct b_acc createAccount()
     s.with_amt= 0.0f;
     
     printf("Account successfully created!\n");
-    return s;
+    return s; 
 }
 
 struct b_acc handleDeposit(struct b_acc s) 
